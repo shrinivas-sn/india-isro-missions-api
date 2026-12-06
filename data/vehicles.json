@@ -1,0 +1,662 @@
+[
+  {
+    "vehicle": "PSLV-XL",
+    "launches": 25,
+    "spacecraft": 0
+  },
+  {
+    "vehicle": "PSLV-CA",
+    "launches": 14,
+    "spacecraft": 0
+  },
+  {
+    "vehicle": "Unknown",
+    "launches": 12,
+    "spacecraft": 0
+  },
+  {
+    "vehicle": "PSLV-G",
+    "launches": 11,
+    "spacecraft": 0
+  },
+  {
+    "vehicle": "GSLV",
+    "launches": 10,
+    "spacecraft": 0
+  },
+  {
+    "vehicle": "GSLV-MK-II",
+    "launches": 10,
+    "spacecraft": 0
+  },
+  {
+    "vehicle": "PSLV",
+    "launches": 7,
+    "spacecraft": 0
+  },
+  {
+    "vehicle": "LVM3",
+    "launches": 5,
+    "spacecraft": 0
+  },
+  {
+    "vehicle": "PSLV-DL",
+    "launches": 4,
+    "spacecraft": 0
+  },
+  {
+    "vehicle": "GSLV-MK-III",
+    "launches": 4,
+    "spacecraft": 0
+  },
+  {
+    "vehicle": "PSLV-C40",
+    "launches": 0,
+    "spacecraft": 4
+  },
+  {
+    "vehicle": "SSLV",
+    "launches": 3,
+    "spacecraft": 0
+  },
+  {
+    "vehicle": "PSLV-C37",
+    "launches": 0,
+    "spacecraft": 3
+  },
+  {
+    "vehicle": "Ariane5",
+    "launches": 0,
+    "spacecraft": 3
+  },
+  {
+    "vehicle": "PSLV-QL",
+    "launches": 2,
+    "spacecraft": 0
+  },
+  {
+    "vehicle": "C-1 Intercosmos",
+    "launches": 0,
+    "spacecraft": 2
+  },
+  {
+    "vehicle": "Vostok",
+    "launches": 0,
+    "spacecraft": 2
+  },
+  {
+    "vehicle": "PSLV-C6",
+    "launches": 0,
+    "spacecraft": 2
+  },
+  {
+    "vehicle": "PSLV-C9",
+    "launches": 0,
+    "spacecraft": 2
+  },
+  {
+    "vehicle": "PSLV-C48",
+    "launches": 0,
+    "spacecraft": 2
+  },
+  {
+    "vehicle": "PSLV-C16",
+    "launches": 0,
+    "spacecraft": 2
+  },
+  {
+    "vehicle": "PSLV-C52",
+    "launches": 0,
+    "spacecraft": 2
+  },
+  {
+    "vehicle": "PSLV-C54",
+    "launches": 0,
+    "spacecraft": 2
+  },
+  {
+    "vehicle": "Ariane-44L H10-3",
+    "launches": 0,
+    "spacecraft": 2
+  },
+  {
+    "vehicle": "PSLV C60",
+    "launches": 0,
+    "spacecraft": 2
+  },
+  {
+    "vehicle": "C-1Intercosmos",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "SLV-3D1",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "SLV-3",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Shuttle [PAM-D]",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Delta 4925",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-D1",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-D2",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Molniya",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-D3",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C1",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C2",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C4",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane5-V160",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C5",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C14",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C15",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C18",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C19",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C20",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-5 VA-214",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C34",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-F05",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C35",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C36",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C38",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C43",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C45",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C46",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C47",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C49",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-F10",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-F14",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C61",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-F16",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C62",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-F17",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Delta",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-3",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-44L H10",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-44L H10+",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-42P H10-3",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-5G",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-D1",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane5-V147",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-D2",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane5-V162",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-F01",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane5-V169",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-F02",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-F04",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-D3",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-F06",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-5 VA-202",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C17",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-5 VA-209",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-5 VA-215",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-D5",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-5 VA-221",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV- D6",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-5 VA-227",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-5 VA-231",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-F09",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV Mk III D1",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-5 VA-238",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-F08",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV Mk III D2",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-5 VA-246",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-F11",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-5 VA-247",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-5 VA-251",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C50",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane-V(VS257)",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Falcon-9",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "LVM3-M5",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C22",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C24",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C26",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C27",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C31",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C32",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C33",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C39",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C41",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-F12",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-F15",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV-F18",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C11",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C25",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C30",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "GSLV Mk III M1",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "LVM3 M4",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C57",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C58",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "SLV-3E1",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "SLV-3E2",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "Ariane -1(V-3)",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "ASLV-D1",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "ASLV-D2",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "ASLV-D3",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "ASLV-D4",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C3",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C7",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "LVM-3",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "PSLV-C44",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "SSLV-D1",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "SSLV-D2",
+    "launches": 0,
+    "spacecraft": 1
+  },
+  {
+    "vehicle": "SSLV-D3",
+    "launches": 0,
+    "spacecraft": 1
+  }
+]

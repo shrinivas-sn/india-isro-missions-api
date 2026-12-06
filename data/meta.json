@@ -1,0 +1,16 @@
+{
+  "source": "Indian Space Research Organisation (ISRO)",
+  "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in).",
+  "source_urls": [
+    "https://www.isro.gov.in/LaunchMissions.html",
+    "https://www.isro.gov.in/SpacecraftMissions.html"
+  ],
+  "fetched_at": "2026-12-06T04:27:35.086Z",
+  "counts": {
+    "launches": 107,
+    "spacecraft": 137,
+    "vehicles": 132
+  },
+  "first_year": 1975,
+  "last_year": 2026
+}
