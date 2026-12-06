@@ -1,0 +1,10 @@
+{
+  "name": "india-isro-missions-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free, keyless REST API for ISRO launches and spacecraft missions",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
