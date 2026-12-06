@@ -6,11 +6,11 @@
       "https://www.isro.gov.in/LaunchMissions.html",
       "https://www.isro.gov.in/SpacecraftMissions.html"
     ],
-    "fetched_at": "2026-12-06T16:49:25.970Z",
+    "fetched_at": "2026-12-06T17:34:47.895Z",
     "counts": {
       "launches": 107,
       "spacecraft": 137,
-      "vehicles": 132
+      "vehicles": 13
     },
     "first_year": 1975,
     "last_year": 2026
@@ -31,6 +31,7 @@
       "launch_date": "30-10-2026",
       "year": 2026,
       "launch_vehicle": "GSLV-F18",
+      "vehicle_family": "GSLV",
       "status": null,
       "source_url": "https://www.isro.gov.in/Mission_GSLVF18.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -43,6 +44,7 @@
       "launch_date": "04-09-2026",
       "year": 2026,
       "launch_vehicle": "GSLV-F17",
+      "vehicle_family": "GSLV",
       "status": null,
       "source_url": "https://www.isro.gov.in/SpacecraftMissions.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -55,6 +57,7 @@
       "launch_date": "12-01-2026",
       "year": 2026,
       "launch_vehicle": "PSLV-C62",
+      "vehicle_family": "PSLV",
       "status": "Launch unsuccessful",
       "source_url": "https://www.isro.gov.in/SpacecraftMissions.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -67,6 +70,7 @@
       "launch_date": "02-11-2025",
       "year": 2025,
       "launch_vehicle": "LVM3-M5",
+      "vehicle_family": "LVM3",
       "status": "Operational",
       "source_url": "https://www.isro.gov.in/SpacecraftMissions.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -79,6 +83,7 @@
       "launch_date": "30-07-2025",
       "year": 2025,
       "launch_vehicle": "GSLV-F16",
+      "vehicle_family": "GSLV",
       "status": "Operational",
       "source_url": "https://www.isro.gov.in/SpacecraftMissions.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -91,6 +96,7 @@
       "launch_date": "18-05-2025",
       "year": 2025,
       "launch_vehicle": "PSLV-C61",
+      "vehicle_family": "PSLV",
       "status": "Launch unsuccessful",
       "source_url": "https://www.isro.gov.in/SpacecraftMissions.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -103,6 +109,7 @@
       "launch_date": "29-01-2025",
       "year": 2025,
       "launch_vehicle": "GSLV-F15",
+      "vehicle_family": "GSLV",
       "status": "Not operational",
       "source_url": "https://www.isro.gov.in/GSLV-F15_NVS-02_Mission.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -115,6 +122,7 @@
       "launch_date": "30-12-2024",
       "year": 2024,
       "launch_vehicle": "PSLV C60",
+      "vehicle_family": "PSLV",
       "status": "Operational",
       "source_url": "https://www.isro.gov.in/mission_SpaDeX.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -127,6 +135,7 @@
       "launch_date": "30-12-2024",
       "year": 2024,
       "launch_vehicle": "PSLV C60",
+      "vehicle_family": "PSLV",
       "status": "Operational",
       "source_url": "https://www.isro.gov.in/mission_SpaDeX.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -139,6 +148,7 @@
       "launch_date": "19-11-2024",
       "year": 2024,
       "launch_vehicle": "Falcon-9",
+      "vehicle_family": "Falcon 9",
       "status": "Operational",
       "source_url": "https://www.isro.gov.in/GSAT-N2_mission.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -151,6 +161,7 @@
       "launch_date": "16-08-2024",
       "year": 2024,
       "launch_vehicle": "SSLV-D3",
+      "vehicle_family": "SSLV",
       "status": "Operational",
       "source_url": "https://www.isro.gov.in/Mission_SSLV_D3.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -163,6 +174,7 @@
       "launch_date": "17-02-2024",
       "year": 2024,
       "launch_vehicle": "GSLV-F14",
+      "vehicle_family": "GSLV",
       "status": "Operational",
       "source_url": "https://www.isro.gov.in/GSLV-F14_INSAT-3DS_mission.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -175,6 +187,7 @@
       "launch_date": "01-01-2024",
       "year": 2024,
       "launch_vehicle": "PSLV-C58",
+      "vehicle_family": "PSLV",
       "status": "Operational",
       "source_url": "https://www.isro.gov.in/XPoSat.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -187,6 +200,7 @@
       "launch_date": "02-09-2023",
       "year": 2023,
       "launch_vehicle": "PSLV-C57",
+      "vehicle_family": "PSLV",
       "status": "Operational",
       "source_url": "https://www.isro.gov.in/Aditya_L1-MissionDetails.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -199,6 +213,7 @@
       "launch_date": "14-07-2023",
       "year": 2023,
       "launch_vehicle": "LVM3 M4",
+      "vehicle_family": "LVM3",
       "status": "Not Operational",
       "source_url": "https://www.isro.gov.in/Chandrayaan3_Details.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -211,6 +226,7 @@
       "launch_date": "29-05-2023",
       "year": 2023,
       "launch_vehicle": "GSLV-F12",
+      "vehicle_family": "GSLV",
       "status": "Operational for PNT service",
       "source_url": "https://www.isro.gov.in/GSLV_F12_Landingpage.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -223,6 +239,7 @@
       "launch_date": "10-02-2023",
       "year": 2023,
       "launch_vehicle": "SSLV-D2",
+      "vehicle_family": "SSLV",
       "status": "Operational",
       "source_url": "https://www.isro.gov.in/EOS_07.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -235,6 +252,7 @@
       "launch_date": "26-11-2022",
       "year": 2022,
       "launch_vehicle": "PSLV-C54",
+      "vehicle_family": "PSLV",
       "status": "Operational",
       "source_url": "https://www.isro.gov.in/EOS_06.html#eos",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -247,6 +265,7 @@
       "launch_date": "26-11-2022",
       "year": 2022,
       "launch_vehicle": "PSLV-C54",
+      "vehicle_family": "PSLV",
       "status": "Operational",
       "source_url": "https://www.isro.gov.in/EOS_06.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -259,6 +278,7 @@
       "launch_date": "07-08-2022",
       "year": 2022,
       "launch_vehicle": "SSLV-D1",
+      "vehicle_family": "SSLV",
       "status": "Launch unsuccessful",
       "source_url": "https://www.isro.gov.in/mission_EOS_02.html",
       "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
@@ -266,64 +286,219 @@
   ],
   "vehicles": [
     {
-      "vehicle": "PSLV-XL",
-      "launches": 25,
-      "spacecraft": 0
-    },
-    {
-      "vehicle": "PSLV-CA",
-      "launches": 14,
-      "spacecraft": 0
-    },
-    {
-      "vehicle": "Unknown",
-      "launches": 12,
-      "spacecraft": 0
-    },
-    {
-      "vehicle": "PSLV-G",
-      "launches": 11,
-      "spacecraft": 0
+      "vehicle": "PSLV",
+      "launches": 64,
+      "spacecraft": 63,
+      "labels": [
+        "PSLV",
+        "PSLV-DL",
+        "PSLV-XL",
+        "PSLV-CA",
+        "PSLV-QL",
+        "PSLV-G",
+        "PSLV-D1",
+        "PSLV-D2",
+        "PSLV-D3",
+        "PSLV-C1",
+        "PSLV-C2",
+        "PSLV-C4",
+        "PSLV-C5",
+        "PSLV-C6",
+        "PSLV-C40",
+        "PSLV-C9",
+        "PSLV-C48",
+        "PSLV-C14",
+        "PSLV-C15",
+        "PSLV-C16",
+        "PSLV-C18",
+        "PSLV-C19",
+        "PSLV-C20",
+        "PSLV-C34",
+        "PSLV-C35",
+        "PSLV-C36",
+        "PSLV-C37",
+        "PSLV-C38",
+        "PSLV-C43",
+        "PSLV-C45",
+        "PSLV-C46",
+        "PSLV-C47",
+        "PSLV-C49",
+        "PSLV-C52",
+        "PSLV-C54",
+        "PSLV-C61",
+        "PSLV-C62",
+        "PSLV-C17",
+        "PSLV-C50",
+        "PSLV-C22",
+        "PSLV-C24",
+        "PSLV-C26",
+        "PSLV-C27",
+        "PSLV-C31",
+        "PSLV-C32",
+        "PSLV-C33",
+        "PSLV-C39",
+        "PSLV-C41",
+        "PSLV-C11",
+        "PSLV-C25",
+        "PSLV-C30",
+        "PSLV-C57",
+        "PSLV-C58",
+        "PSLV-C3",
+        "PSLV-C7",
+        "PSLV-C44",
+        "PSLV C60"
+      ]
     },
     {
       "vehicle": "GSLV",
-      "launches": 10,
-      "spacecraft": 0
+      "launches": 20,
+      "spacecraft": 20,
+      "labels": [
+        "GSLV",
+        "GSLV-MK-II",
+        "GSLV-F05",
+        "GSLV-F10",
+        "GSLV-F14",
+        "GSLV-F16",
+        "GSLV-F17",
+        "GSLV-D1",
+        "GSLV-D2",
+        "GSLV-F01",
+        "GSLV-F02",
+        "GSLV-F04",
+        "GSLV-D3",
+        "GSLV-F06",
+        "GSLV-D5",
+        "GSLV- D6",
+        "GSLV-F09",
+        "GSLV-F08",
+        "GSLV-F11",
+        "GSLV-F12",
+        "GSLV-F15",
+        "GSLV-F18"
+      ]
     },
     {
-      "vehicle": "GSLV-MK-II",
-      "launches": 10,
-      "spacecraft": 0
-    },
-    {
-      "vehicle": "PSLV",
-      "launches": 7,
-      "spacecraft": 0
+      "vehicle": "Ariane",
+      "launches": 0,
+      "spacecraft": 27,
+      "labels": [
+        "Ariane5-V160",
+        "Ariane-5 VA-214",
+        "Ariane-3",
+        "Ariane-44L H10",
+        "Ariane-44L H10+",
+        "Ariane-44L H10-3",
+        "Ariane-42P H10-3",
+        "Ariane-5G",
+        "Ariane5-V147",
+        "Ariane5-V162",
+        "Ariane5-V169",
+        "Ariane5",
+        "Ariane-5 VA-202",
+        "Ariane-5 VA-209",
+        "Ariane-5 VA-215",
+        "Ariane-5 VA-221",
+        "Ariane-5 VA-227",
+        "Ariane-5 VA-231",
+        "Ariane-5 VA-238",
+        "Ariane-5 VA-246",
+        "Ariane-5 VA-247",
+        "Ariane-5 VA-251",
+        "Ariane-V(VS257)",
+        "Ariane -1(V-3)"
+      ]
     },
     {
       "vehicle": "LVM3",
-      "launches": 5,
-      "spacecraft": 0
+      "launches": 9,
+      "spacecraft": 6,
+      "labels": [
+        "LVM3",
+        "GSLV-MK-III",
+        "GSLV Mk III D1",
+        "GSLV Mk III D2",
+        "LVM3-M5",
+        "GSLV Mk III M1",
+        "LVM3 M4",
+        "LVM-3"
+      ]
     },
     {
-      "vehicle": "PSLV-DL",
+      "vehicle": "ASLV",
       "launches": 4,
-      "spacecraft": 0
+      "spacecraft": 4,
+      "labels": [
+        "ASLV",
+        "ASLV-D1",
+        "ASLV-D2",
+        "ASLV-D3",
+        "ASLV-D4"
+      ]
     },
     {
-      "vehicle": "GSLV-MK-III",
+      "vehicle": "SLV-3",
       "launches": 4,
-      "spacecraft": 0
-    },
-    {
-      "vehicle": "PSLV-C40",
-      "launches": 0,
-      "spacecraft": 4
+      "spacecraft": 4,
+      "labels": [
+        "SLV-3",
+        "SLV-3D1",
+        "SLV-3E1",
+        "SLV-3E2"
+      ]
     },
     {
       "vehicle": "SSLV",
       "launches": 3,
-      "spacecraft": 0
+      "spacecraft": 3,
+      "labels": [
+        "SSLV",
+        "SSLV-D1",
+        "SSLV-D2",
+        "SSLV-D3"
+      ]
+    },
+    {
+      "vehicle": "C-1 Intercosmos",
+      "launches": 0,
+      "spacecraft": 3,
+      "labels": [
+        "C-1Intercosmos",
+        "C-1 Intercosmos"
+      ]
+    },
+    {
+      "vehicle": "Vostok",
+      "launches": 0,
+      "spacecraft": 2,
+      "labels": [
+        "Vostok"
+      ]
+    },
+    {
+      "vehicle": "Delta",
+      "launches": 0,
+      "spacecraft": 2,
+      "labels": [
+        "Delta 4925",
+        "Delta"
+      ]
+    },
+    {
+      "vehicle": "Space Shuttle",
+      "launches": 0,
+      "spacecraft": 1,
+      "labels": [
+        "Shuttle [PAM-D]"
+      ]
+    },
+    {
+      "vehicle": "Molniya",
+      "launches": 0,
+      "spacecraft": 1,
+      "labels": [
+        "Molniya"
+      ]
     }
   ]
 }

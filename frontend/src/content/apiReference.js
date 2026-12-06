@@ -1,8 +1,9 @@
+import { COUNTS } from '../generated/counts.js';
 export const API_ENDPOINTS = [
   {
     method: 'GET',
     path: '/v1/spacecraft',
-    summary: 'List and filter ISRO spacecraft missions (137 total).',
+    summary: `List and filter ISRO spacecraft missions (${COUNTS.spacecraft} total).`,
     query: 'q, vehicle, category, orbit, status, year, limit (default 20, max 100), offset',
     example: '/v1/spacecraft?q=NISAR',
   },
@@ -16,7 +17,7 @@ export const API_ENDPOINTS = [
   {
     method: 'GET',
     path: '/v1/launches',
-    summary: 'List and filter ISRO launch vehicle missions (107 total).',
+    summary: `List and filter ISRO launch vehicle missions (${COUNTS.launches} total).`,
     query: 'q, vehicle, year, outcome (successful|unsuccessful|other), limit, offset',
     example: '/v1/launches?outcome=successful&limit=5',
   },

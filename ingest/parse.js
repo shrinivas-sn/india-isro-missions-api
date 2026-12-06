@@ -37,6 +37,18 @@ function extractCells(trHtml) {
   return [...trHtml.matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/gi)].map((m) => m[1]);
 }
 
+/** Launcher family for a label such as "PSLV-C40", "GSLV Mk III D1" or "Ariane5-V160"; null when it names none. */
+function vehicleFamily(label) {
+  const s = String(label || "").toUpperCase();
+  if (/LVM-?\s?3|GSLV[\s-]*MK[\s-]*III/.test(s)) return "LVM3";
+  const own = /\b(PSLV|GSLV|SSLV|ASLV|SLV-3)/.exec(s);
+  if (own) return own[1];
+  const other = /^(ARIANE|DELTA|FALCON|VOSTOK|MOLNIYA|SHUTTLE|C-1 ?INTERCOSMOS)/.exec(s);
+  return other
+    ? { ARIANE: "Ariane", DELTA: "Delta", FALCON: "Falcon 9", VOSTOK: "Vostok", MOLNIYA: "Molniya", SHUTTLE: "Space Shuttle" }[other[1]] || "C-1 Intercosmos"
+    : null;
+}
+
 function parseLaunchHtml(html) {
   const out = [];
   for (const m of String(html || "").matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
@@ -56,7 +68,9 @@ function parseLaunchHtml(html) {
       title,
       launch_date: launchDate || null,
       year: extractYear(launchDate),
-      vehicle: vehicle || null,
+      // ISRO leaves the vehicle blank on early launches whose title names it.
+      vehicle: vehicle || vehicleFamily(title),
+      vehicle_family: vehicleFamily(vehicle || title),
       payload: payload || null,
       remarks: remarks || null,
       source_url: detailUrl,
@@ -92,6 +106,7 @@ function parseSpacecraftHtml(html) {
       launch_date: launchDate || null,
       year: extractYear(launchDate),
       launch_vehicle: vehicle || null,
+      vehicle_family: vehicleFamily(vehicle),
       status: status || null,
       source_url: detailUrl,
       attribution: "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in).",
@@ -100,4 +115,4 @@ function parseSpacecraftHtml(html) {
   return out;
 }
 
-module.exports = { parseLaunchHtml, parseSpacecraftHtml };
+module.exports = { vehicleFamily, parseLaunchHtml, parseSpacecraftHtml };

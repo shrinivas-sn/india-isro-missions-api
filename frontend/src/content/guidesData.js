@@ -1,3 +1,4 @@
+import { COUNTS } from '../generated/counts.js';
 export const GUIDES = [
   {
     id: 'filtering-isro-spacecraft-by-vehicle-and-year',
@@ -11,7 +12,7 @@ export const GUIDES = [
       {
         heading: 'Narrow spacecraft missions by launcher and year',
         paragraphs: [
-          'The /v1/spacecraft endpoint indexes 137 spacecraft entries normalized from ISRO official tables. Pass vehicle, category, orbit, status, or year query parameters alongside pagination controls.',
+          `The /v1/spacecraft endpoint indexes ${COUNTS.spacecraft} spacecraft entries normalized from ISRO official tables. Pass vehicle, category, orbit, status, or year query parameters alongside pagination controls.`,
           'Each record exposes id, serial_no, name, category, launch_date, year, launch_vehicle, status, and its canonical ISRO source_url.',
         ],
         code: 'curl -s "https://india-isro-missions-api.vercel.app/v1/spacecraft?year=2025&limit=5"',
@@ -59,7 +60,7 @@ export const GUIDES = [
       {
         heading: 'Compare total missions across launcher families',
         paragraphs: [
-          'GET /v1/vehicles aggregates launch and spacecraft appearances per vehicle label recorded in ISRO mission tables, sorted by mission count.',
+          'GET /v1/vehicles counts launches and spacecraft per launcher family (PSLV, GSLV, LVM3, SSLV, ASLV, SLV-3, and foreign launchers such as Ariane). Each entry lists the vehicle labels ISRO used under labels.',
         ],
         code: 'curl -s "https://india-isro-missions-api.vercel.app/v1/vehicles"',
       },

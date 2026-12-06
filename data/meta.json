@@ -5,11 +5,11 @@
     "https://www.isro.gov.in/LaunchMissions.html",
     "https://www.isro.gov.in/SpacecraftMissions.html"
   ],
-  "fetched_at": "2026-12-06T16:57:50.947Z",
+  "fetched_at": "2026-12-06T17:34:47.895Z",
   "counts": {
     "launches": 107,
     "spacecraft": 137,
-    "vehicles": 132
+    "vehicles": 13
   },
   "first_year": 1975,
   "last_year": 2026

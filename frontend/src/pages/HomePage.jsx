@@ -174,15 +174,15 @@ export default function HomePage() {
 
       <section className="split-grid">
         <div className="card">
-          <h2>Recent Launch Vehicle Fleet</h2>
+          <h2>Launch Vehicle Families</h2>
           <p className="section-sub">
-            Most frequent launcher designations indexed by <code>/v1/vehicles</code>.
+            Launcher families counted by <code>/v1/vehicles</code>.
           </p>
           <div className="table-scroll">
             <table className="data-table">
               <thead>
                 <tr>
-                  <th>Designation</th>
+                  <th>Family</th>
                   <th>Launches</th>
                   <th>Spacecraft</th>
                 </tr>

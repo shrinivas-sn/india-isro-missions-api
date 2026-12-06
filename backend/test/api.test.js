@@ -83,7 +83,15 @@ test('endpoints return valid envelopes, limit defaults/caps, filters, and CORS *
 
     const vehicles = await getJson(url, '/v1/vehicles');
     assert.equal(vehicles.status, 200);
-    assert.ok(Array.isArray(vehicles.body.data) && vehicles.body.data.length > 5);
+    const names = vehicles.body.data.map((v) => v.vehicle);
+    for (const family of ['PSLV', 'GSLV', 'LVM3', 'SSLV', 'ASLV', 'SLV-3', 'Ariane']) assert.ok(names.includes(family), family);
+    assert.ok(names.length < 20 && !names.includes('Unknown'), names.join());
+    assert.equal(vehicles.body.data.find((v) => v.vehicle === 'ASLV').launches, 4);
+    assert.equal(vehicles.body.data.find((v) => v.vehicle === 'SLV-3').launches, 4);
+
+    const badCategory = await getJson(url, '/v1/spacecraft?category=nope');
+    assert.equal(badCategory.status, 404);
+    assert.equal(badCategory.body.error.code, 'UNKNOWN_CATEGORY');
 
     const meta = await getJson(url, '/v1/meta');
     assert.equal(meta.status, 200);

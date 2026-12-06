@@ -1,10 +1,11 @@
+import { COUNTS } from '../generated/counts.js';
 import { GUIDES } from './guidesData.js';
 
 export const PAGE_META = {
   home: {
     title: 'India ISRO Missions API | Launch & Spacecraft Catalog',
     description:
-      'Keyless REST API indexing 137 ISRO spacecraft, 107 orbital launches, and launch vehicle summaries from 1975 to 2026.',
+      `Keyless REST API indexing ${COUNTS.spacecraft} ISRO spacecraft, ${COUNTS.launches} orbital launches, and launch vehicle summaries from ${COUNTS.first_year} to ${COUNTS.last_year}.`,
   },
   docs: {
     title: 'API Docs | India ISRO Missions API',
@@ -24,7 +25,7 @@ export const PAGE_META = {
   status: {
     title: 'Dataset Status | India ISRO Missions API',
     description:
-      'Inspect dataset coverage from 1975 to 2026, record counts across missions, and live /health telemetry checks.',
+      `Inspect dataset coverage from ${COUNTS.first_year} to ${COUNTS.last_year}, record counts across missions, and live /health telemetry checks.`,
   },
   about: {
     title: 'About | India ISRO Missions API',

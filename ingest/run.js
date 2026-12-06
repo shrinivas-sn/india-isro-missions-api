@@ -50,16 +50,15 @@ function buildDatasets(launchHtml, spaceHtml, fetchedAt = new Date().toISOString
   const launches = parseLaunchHtml(launchHtml);
   const spacecraft = parseSpacecraftHtml(spaceHtml);
   const vehicleCounts = new Map();
-  for (const l of launches) {
-    const v = l.vehicle || "Unknown";
-    if (!vehicleCounts.has(v)) vehicleCounts.set(v, { vehicle: v, launches: 0, spacecraft: 0 });
-    vehicleCounts.get(v).launches += 1;
-  }
-  for (const s of spacecraft) {
-    const v = s.launch_vehicle || "Unknown";
-    if (!vehicleCounts.has(v)) vehicleCounts.set(v, { vehicle: v, launches: 0, spacecraft: 0 });
-    vehicleCounts.get(v).spacecraft += 1;
-  }
+  const tally = (family, label, field) => {
+    if (!family) return; // technology tests (RLV-TD, scramjet, crew escape) have no launcher
+    if (!vehicleCounts.has(family)) vehicleCounts.set(family, { vehicle: family, launches: 0, spacecraft: 0, labels: [] });
+    const v = vehicleCounts.get(family);
+    v[field] += 1;
+    if (!v.labels.includes(label)) v.labels.push(label);
+  };
+  for (const l of launches) tally(l.vehicle_family, l.vehicle, "launches");
+  for (const s of spacecraft) tally(s.vehicle_family, s.launch_vehicle, "spacecraft");
   const vehicles = [...vehicleCounts.values()].sort((a, b) => (b.launches + b.spacecraft) - (a.launches + a.spacecraft));
   const years = [...new Set([...launches, ...spacecraft].map((x) => x.year).filter(Boolean))].sort((a, b) => a - b);
   return {
@@ -78,6 +77,14 @@ function buildDatasets(launchHtml, spaceHtml, fetchedAt = new Date().toISOString
   };
 }
 
+/** True when every data file already holds this content, so a refresh with no news leaves no commit. */
+function isUnchanged(outDir, files) {
+  return Object.entries(files).every(([name, text]) => {
+    const p = path.join(outDir, name);
+    return fs.existsSync(p) && fs.readFileSync(p, "utf8").replaceAll("\r\n", "\n") === text;
+  });
+}
+
 async function run({ outDir = DATA_DIR } = {}) {
   const launchHtml = await fetchText(LAUNCH_URL);
   const spaceHtml = await fetchText(SPACECRAFT_URL);
@@ -91,9 +98,15 @@ async function run({ outDir = DATA_DIR } = {}) {
   }
 
   fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, "launches.json"), `${JSON.stringify(next.launches, null, 2)}\n`);
-  fs.writeFileSync(path.join(outDir, "spacecraft.json"), `${JSON.stringify(next.spacecraft, null, 2)}\n`);
-  fs.writeFileSync(path.join(outDir, "vehicles.json"), `${JSON.stringify(next.vehicles, null, 2)}\n`);
+  const files = {
+    "launches.json": `${JSON.stringify(next.launches, null, 2)}\n`,
+    "spacecraft.json": `${JSON.stringify(next.spacecraft, null, 2)}\n`,
+    "vehicles.json": `${JSON.stringify(next.vehicles, null, 2)}\n`,
+  };
+  if (fs.existsSync(metaPath) && isUnchanged(outDir, files)) {
+    next.meta.fetched_at = JSON.parse(fs.readFileSync(metaPath, "utf8")).fetched_at;
+  }
+  for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(outDir, name), text);
   fs.writeFileSync(metaPath, `${JSON.stringify(next.meta, null, 2)}\n`);
   console.log(`launches=${next.launches.length} spacecraft=${next.spacecraft.length}`);
   return next;
@@ -106,4 +119,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { run, buildDatasets, assertCountWithinDropLimit };
+module.exports = { run, isUnchanged, buildDatasets, assertCountWithinDropLimit };

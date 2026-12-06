@@ -69,7 +69,7 @@ const html = `<!doctype html>
     <div>
       <span class="tag">KEYLESS REST API · CORS *</span>
       <h1>India ISRO Missions API</h1>
-      <p>137 Spacecraft · 107 Launches · Launch Vehicle Tallies (1975–2026)</p>
+      <p>130+ Spacecraft · 100+ Launches · Launch Vehicle Tallies</p>
     </div>
     <div class="footer">
       <span>GET /v1/spacecraft · /v1/launches · /v1/vehicles</span>

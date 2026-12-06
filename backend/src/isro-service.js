@@ -91,6 +91,13 @@ function deriveOutcome(launch, failedVehicles) {
   return 'other';
 }
 
+/** CONVENTIONS: an unknown enum-like value is a 404 that lists the valid values. */
+function unknownValue(name, value, valid) {
+  return new ApiError(404, `UNKNOWN_${name.toUpperCase()}`, `Unknown ${name} '${String(value).slice(0, 64)}'. Valid values: ${valid.join(', ')}.`, {
+    valid_values: valid,
+  });
+}
+
 function createIsroService({ dataDir = DEFAULT_DATA_DIR } = {}) {
   const spacecraft = readJson(dataDir, 'spacecraft.json');
   const failedVehicles = new Set(
@@ -119,6 +126,8 @@ function createIsroService({ dataDir = DEFAULT_DATA_DIR } = {}) {
     const vLow = vehicle ? vehicle.toLowerCase() : null;
     const cLow = category ? category.toLowerCase() : null;
     const sLow = status ? status.toLowerCase() : null;
+    if (cLow && !categories.some((c) => c.toLowerCase().includes(cLow))) throw unknownValue('category', category, categories);
+    if (sLow && !statuses.some((s) => s.toLowerCase().includes(sLow))) throw unknownValue('status', status, statuses);
 
     const filtered = spacecraft.filter((item) => {
       if (qLow) {
