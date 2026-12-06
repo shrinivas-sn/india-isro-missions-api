@@ -33,3 +33,17 @@
 - **Attribution:** `"Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."`
 - **Portal pages (`CONVENTIONS.md`):** `/`, `/docs`, `/playground`, `/guides`, `/status`, `/about`.
 - **Owner sign-off:** Approved by owner on `2026-12-06` (`"Approve all three designs (Phases 6, 8, and 9)"`).
+
+## D-AUDIT — Production Readiness & Non-Fixture Spot-Checks (2026-12-06)
+
+- **Decision:** **`prod-audit-passed`**
+- **Automated Verification (`SITE_URL=https://india-isro-missions-api.vercel.app`):**
+  - `npm run verify` exited `0` (ingest + backend tests, SSR route render tests, Vite build + prerender of 8 routes + `404.html`, dist build tests, and `verify-seo` `0 errors, 0 warnings`).
+  - `real-data-gate.js` returned `PASS (0 finding(s))`.
+  - `manifest.js validate` exited `0`.
+- **Non-Fixture Side-by-Side Spot-Checks vs Live `isro.gov.in` (`LaunchMissions.html` & `SpacecraftMissions.html`):**
+  1. `99-pslv-c60-spadex-mission` (`PSLV-C60/SPADEX Mission`, `Dec 30, 2024`, payload `SPADEX-A, SPADEX-B, POEM-4`): confirmed live on `LaunchMissions.html`.
+  2. `97-sslv-d3-eos-08-mission` (`SSLV-D3/EOS-08 Mission`, `Aug 16, 2024`, vehicle `SSLV`, payload `EOS-08`): confirmed live on `LaunchMissions.html`.
+  3. `94-pslv-c57-aditya-l1-mission` (`PSLV-C57/Aditya-L1 Mission`, `Sep 02, 2023`, vehicle `PSLV-XL`, payload `Aditya-L1 payloads`) + `Chandrayaan-3`: confirmed live on `LaunchMissions.html` and `SpacecraftMissions.html`.
+- **8-Dimension Audit & Remediation Summary:**
+  - Read-only `prod-auditor` pass surfaced: malformed `%` decode 500 -> 400 (`app.js`), chronological `latest_spacecraft` sorting for 2026 missions (`isro-service.js`), chronological `DD-MM-YYYY` sorting in `build-snapshot.mjs`, accurate schema/sample fields in `guidesData.js` & `about.json`, OpenAPI `{id}` path parameters in `geo.mjs`, `HomePage` empty-state + abort guard + `StatusPage` unmount abort, and `44px` footer links (`styles.css`). All resolved and re-verified.

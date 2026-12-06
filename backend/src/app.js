@@ -181,6 +181,12 @@ function createApp(options = {}) {
         error: { code: err.code, message: err.message, ...err.extra },
       });
     }
+    if (err instanceof URIError || err?.status === 400) {
+      return res.status(400).json({
+        success: false,
+        error: { code: 'INVALID_PARAM', message: 'Malformed URL parameter encoding.' },
+      });
+    }
     if (!options.quiet) console.error(err);
     return res.status(500).json({
       success: false,

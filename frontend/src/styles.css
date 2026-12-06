@@ -351,30 +351,6 @@ table.data-table th {
   border-radius: 8px;
 }
 
-.contact-topics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.contact-topic-btn {
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: var(--well);
-  color: var(--ink);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.contact-topic-btn.active {
-  background: var(--accent);
-  color: #ffffff;
-  border-color: var(--accent);
-}
-
 .notice-error {
   padding: 12px 14px;
   border-left: 4px solid var(--danger);
@@ -409,7 +385,13 @@ table.data-table th {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
+}
+
+.footer-nav-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .split-grid {

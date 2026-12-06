@@ -30,7 +30,7 @@ export default function HomePage() {
     if (queryText.trim()) params.set('q', queryText.trim());
     if (categoryFilter) params.set('category', categoryFilter);
     if (yearFilter.trim()) params.set('year', yearFilter.trim());
-    params.set('limit', '20');
+    params.set('limit', '12');
 
     try {
       const res = await fetch(`/v1/spacecraft?${params.toString()}`, { signal: ctrl.signal });
@@ -43,7 +43,7 @@ export default function HomePage() {
     } catch (err) {
       if (err.name !== 'AbortError') setError(err.message);
     } finally {
-      setLoading(false);
+      if (abortRef.current === ctrl) setLoading(false);
     }
   }
 
@@ -147,20 +147,26 @@ export default function HomePage() {
               </tr>
             </thead>
             <tbody>
-              {spacecraft.slice(0, 12).map((item) => (
-                <tr key={item.id}>
-                  <td>
-                    <strong>{item.name}</strong>
-                    <div className="mono">{item.id}</div>
-                  </td>
-                  <td className="mono">{item.launch_date || '—'}</td>
-                  <td>{item.launch_vehicle || '—'}</td>
-                  <td>{item.category || '—'}</td>
-                  <td>
-                    <StatusBadge value={item.status} />
-                  </td>
+              {spacecraft.length === 0 ? (
+                <tr>
+                  <td colSpan={5}>No spacecraft matched those filters. Clear a field and filter again.</td>
                 </tr>
-              ))}
+              ) : (
+                spacecraft.slice(0, 12).map((item) => (
+                  <tr key={item.id}>
+                    <td>
+                      <strong>{item.name}</strong>
+                      <div className="mono">{item.id}</div>
+                    </td>
+                    <td className="mono">{item.launch_date || '—'}</td>
+                    <td>{item.launch_vehicle || '—'}</td>
+                    <td>{item.category || '—'}</td>
+                    <td>
+                      <StatusBadge value={item.status} />
+                    </td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>

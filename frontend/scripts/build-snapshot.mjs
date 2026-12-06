@@ -14,9 +14,15 @@ const meta = loadJson('meta.json');
 const spacecraft = loadJson('spacecraft.json');
 const vehicles = loadJson('vehicles.json');
 
+function dateKey(item) {
+  const m = String(item?.launch_date || '').match(/^(\d{2})-(\d{2})-(\d{4})$/);
+  if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+  return `${String(item?.year || 0).padStart(4, '0')}-00-00`;
+}
+
 const categories = [...new Set(spacecraft.map((s) => s.category).filter(Boolean))].sort();
 const recentSpacecraft = [...spacecraft]
-  .sort((a, b) => (b.year || 0) - (a.year || 0) || String(b.launch_date || '').localeCompare(String(a.launch_date || '')))
+  .sort((a, b) => dateKey(b).localeCompare(dateKey(a)) || (b.serial_no || 0) - (a.serial_no || 0))
   .slice(0, 20);
 
 const snapshot = {

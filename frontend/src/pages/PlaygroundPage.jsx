@@ -65,7 +65,7 @@ export default function PlaygroundPage() {
         setResponseBody({ success: false, error: { code: 'NETWORK_ERROR', message: err.message } });
       }
     } finally {
-      setLoading(false);
+      if (abortRef.current === ctrl) setLoading(false);
     }
   }
 

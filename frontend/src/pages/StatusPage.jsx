@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import JsonViewer from '../components/JsonViewer';
 import { DISPLAY_UPDATED } from '../content/site';
 import snapshot from '../generated/snapshot.json';
@@ -6,17 +6,25 @@ import snapshot from '../generated/snapshot.json';
 export default function StatusPage() {
   const [health, setHealth] = useState(null);
   const [checking, setChecking] = useState(false);
+  const abortRef = useRef(null);
+
+  useEffect(() => () => abortRef.current?.abort(), []);
 
   async function runHealthCheck() {
+    abortRef.current?.abort();
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
     setChecking(true);
     try {
-      const res = await fetch('/health');
+      const res = await fetch('/health', { signal: ctrl.signal });
       const data = await res.json();
       setHealth({ status: res.status, payload: data });
     } catch (err) {
-      setHealth({ status: 'error', payload: { message: err.message } });
+      if (err.name !== 'AbortError') {
+        setHealth({ status: 'error', payload: { message: err.message } });
+      }
     } finally {
-      setChecking(false);
+      if (abortRef.current === ctrl) setChecking(false);
     }
   }
 

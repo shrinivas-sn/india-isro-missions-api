@@ -1,7 +1,7 @@
 {
   "summary": "Keyless REST API indexing ISRO spacecraft, orbital launches, and launch vehicles from 1975 through 2026.",
   "problem": "Official ISRO launch and spacecraft mission logs are published as separate HTML tables with no queryable REST endpoints, cross-filtering, or machine-readable vehicle summaries.",
-  "whyBuilt": "Educators, aerospace trackers, and civic developers needed a single zero-auth API linking every spacecraft to its launch vehicle, orbit class, mass, and mission status.",
+  "whyBuilt": "Educators, aerospace trackers, and civic developers needed a single zero-auth API linking every spacecraft to its launch vehicle, category, launch date, and mission status.",
   "howMade": "Automated ingestion parses ISRO's official Launch Missions, Spacecraft Missions, and List of Launchers pages into normalized JSON fixtures served by Express 5.",
   "audiences": [
     "Aerospace researchers and launch trackers",

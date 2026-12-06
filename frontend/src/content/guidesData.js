@@ -12,7 +12,7 @@ export const GUIDES = [
         heading: 'Narrow spacecraft missions by launcher and year',
         paragraphs: [
           'The /v1/spacecraft endpoint indexes 137 spacecraft entries normalized from ISRO official tables. Pass vehicle, category, orbit, status, or year query parameters alongside pagination controls.',
-          'Each record exposes launch_date, launch_vehicle, category, launch_mass, orbit, application, status, and its canonical ISRO source_url.',
+          'Each record exposes id, serial_no, name, category, launch_date, year, launch_vehicle, status, and its canonical ISRO source_url.',
         ],
         code: 'curl -s "https://india-isro-missions-api.vercel.app/v1/spacecraft?year=2025&limit=5"',
         responseSnippet: {
@@ -21,10 +21,11 @@ export const GUIDES = [
             {
               id: '49-nisar',
               name: 'NISAR',
-              launch_date: '2025-07-30',
+              category: 'Earth Observation Satellites',
+              launch_date: '30-07-2025',
+              year: 2025,
               launch_vehicle: 'GSLV-F16',
-              category: 'Earth Observation',
-              status: 'Mission Accomplished',
+              status: 'Operational',
             },
           ],
         },

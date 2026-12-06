@@ -36,9 +36,16 @@ export function buildOpenApiSpec(siteUrl) {
   const paths = {};
   for (const ep of API_ENDPOINTS) {
     const openapiPath = ep.path.replace(/:([a-zA-Z0-9_]+)/g, '{$1}');
+    const pathParams = [...ep.path.matchAll(/:([a-zA-Z0-9_]+)/g)].map((m) => ({
+      name: m[1],
+      in: 'path',
+      required: true,
+      schema: { type: 'string' },
+    }));
     paths[openapiPath] = {
       get: {
         summary: ep.summary,
+        ...(pathParams.length ? { parameters: pathParams } : {}),
         responses: {
           200: {
             description: 'Successful JSON envelope `{ success: true, data, meta }`',

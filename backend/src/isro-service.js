@@ -203,6 +203,46 @@ function createIsroService({ dataDir = DEFAULT_DATA_DIR } = {}) {
     return hit;
   }
 
+const MONTHS_NUM = {
+  jan: '01',
+  feb: '02',
+  mar: '03',
+  apr: '04',
+  may: '05',
+  jun: '06',
+  jul: '07',
+  aug: '08',
+  sep: '09',
+  oct: '10',
+  nov: '11',
+  dec: '12',
+};
+
+function dateSortKey(item) {
+  const y = String(item?.year || 0).padStart(4, '0');
+  const raw = String(item?.launch_date || '').trim();
+  const dmy = raw.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+  if (dmy) return `${dmy[3]}-${dmy[2]}-${dmy[1]}`;
+  const mon = raw.match(/^([A-Za-z]{3})\s+(\d{1,2}),\s*(\d{4})$/);
+  if (mon && MONTHS_NUM[mon[1].toLowerCase()]) {
+    return `${mon[3]}-${MONTHS_NUM[mon[1].toLowerCase()]}-${mon[2].padStart(2, '0')}`;
+  }
+  return `${y}-00-00`;
+}
+
+function newestByDate(list) {
+  let best = null;
+  let bestKey = '';
+  for (const item of list) {
+    const key = dateSortKey(item);
+    if (!best || key > bestKey) {
+      best = item;
+      bestKey = key;
+    }
+  }
+  return best;
+}
+
   function getVehicles() {
     return vehicles;
   }
@@ -212,8 +252,8 @@ function createIsroService({ dataDir = DEFAULT_DATA_DIR } = {}) {
       ...meta,
       categories,
       statuses,
-      latest_launch: launches[0] || null,
-      latest_spacecraft: spacecraft[spacecraft.length - 1] || null,
+      latest_launch: newestByDate(launches),
+      latest_spacecraft: newestByDate(spacecraft),
     };
   }
 

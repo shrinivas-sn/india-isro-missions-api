@@ -78,6 +78,7 @@ test('endpoints return valid envelopes, limit defaults/caps, filters, and CORS *
     const meta = await getJson(url, '/v1/meta');
     assert.equal(meta.status, 200);
     assert.equal(meta.body.data.first_year, 1975);
+    assert.equal(meta.body.data.latest_spacecraft.year, 2026);
   } finally {
     await new Promise((r) => server.close(r));
   }
@@ -94,6 +95,7 @@ test('validation returns 400 on bad year/limit/hostile params, 404 on unknown id
       '/v1/spacecraft?offset=-1',
       '/v1/launches?year=2024&year=2025',
       '/v1/spacecraft?vehicle[name]=PSLV',
+      '/v1/spacecraft/%',
     ]) {
       const res = await getJson(url, bad);
       assert.equal(res.status, 400, bad);
