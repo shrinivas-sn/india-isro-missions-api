@@ -15,14 +15,85 @@
     "Confidential payload specifications",
     "Non-ISRO commercial launches worldwide"
   ],
-  "stack": null,
-  "deploy": {
-    "portal_url": null,
-    "api_base_url": null,
-    "health_path": "/health",
-    "warmup_path": null
+  "stack": {
+    "runtime": "node22",
+    "backend": "express5",
+    "frontend": "react18-vite5",
+    "storage": "committed-json"
   },
-  "routes": [],
+  "deploy": {
+    "portal_url": "https://india-isro-missions-api.vercel.app",
+    "api_base_url": "https://india-isro-missions-api.vercel.app",
+    "health_path": "/health",
+    "warmup_path": "/v1/meta"
+  },
+  "routes": [
+    {
+      "path": "/",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/docs",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/playground",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/guides",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/status",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/about",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/v1/spacecraft?q=NISAR",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/spacecraft/49-nisar",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/launches?outcome=successful&limit=5",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/launches/98-pslv-c59-proba-3-mission",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/vehicles",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/meta",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/health",
+      "base": "api",
+      "kind": "api"
+    }
+  ],
   "submission": {
     "terms": [],
     "targets": []
