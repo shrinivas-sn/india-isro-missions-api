@@ -11,3 +11,25 @@
 - `github.com/isro/api` / `isro.vercel.app`: community repo (no licence, stale since `2025-01-03`, spacecraft stops at `id=112` `EOS-03` from 2021).
 - `Launch Library 2` (`ll.thespacedevs.com`): `15 req/hour` keyless limit (`api-throttle`) and `0` spacecraft entries for `ISRO` / `Chandrayaan`.
 - **v1 lead differentiator:** Current ISRO spacecraft/satellite specifications + full launch history up to `2026` (`NISAR`, `ANVESHA`, `EOS-05`) under explicit GoI reuse policy with zero rate-limit lock-in.
+
+## D-DESIGN — Endpoints, Storage & Portal (2026-12-06 — Awaiting Owner Input 6)
+
+- **Approval state:** Pending owner design approval (`IDEA-LOG.md` remains `project-created` until Owner Input 6 approves).
+
+### Endpoints (`/v1`, CORS `*`, envelope `{ status, count, meta, data }`)
+
+| Method & Path | Params | Behavior |
+|---|---|---|
+| `GET /health` | — | Health check |
+| `GET /v1/spacecraft` | `q`, `vehicle`, `category`, `status`, `year`, `limit` (default `20`, max `100`), `offset` | Search & filter ISRO spacecraft (`137` entries across category sections) |
+| `GET /v1/spacecraft/:id` | `:id` (e.g. `137-eos-05`) | Lookup single spacecraft (`404` if unknown) |
+| `GET /v1/launches` | `q`, `vehicle`, `year`, `outcome`, `limit` (default `20`, max `100`), `offset` | Search & filter ISRO launch missions (`107` launches through `Oct 30, 2026`) |
+| `GET /v1/launches/:id` | `:id` (e.g. `107-gslv-f18-nvs-03-mission`) | Lookup single launch mission (`404` if unknown) |
+| `GET /v1/vehicles` | — | Distinct launcher types with mission counts |
+| `GET /v1/meta` | — | Dataset summary & latest mission dates |
+
+### Storage, Attribution & Portal
+- **Storage:** Committed JSON (`0.081 MB` across `107` launches + `137` spacecraft; D5).
+- **Attribution:** `"Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."`
+- **Portal pages (`CONVENTIONS.md`):** `/`, `/docs`, `/playground`, `/guides`, `/status`, `/about`.
+- **Owner sign-off:** _Pending owner approval (`Owner input 6`)._
