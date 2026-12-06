@@ -79,16 +79,24 @@ function rejectBracketedKeys(query) {
   }
 }
 
-function deriveOutcome(launch) {
+function missionKey(text) {
+  return String(text || '').split('/')[0].toUpperCase().replace(/\bMISSION\b/g, '').replace(/[^A-Z0-9]/g, '');
+}
+
+/** ISRO often leaves launch remarks blank, so a failure recorded only in its spacecraft table also counts. */
+function deriveOutcome(launch, failedVehicles) {
   const r = String(launch.remarks || '').toLowerCase();
-  if (!r) return 'successful';
+  if (!r) return failedVehicles.has(missionKey(launch.title)) ? 'unsuccessful' : 'successful';
   if (r.includes('unsuccessful') || r.includes('not accomplished') || r.includes('fail')) return 'unsuccessful';
   return 'other';
 }
 
 function createIsroService({ dataDir = DEFAULT_DATA_DIR } = {}) {
   const spacecraft = readJson(dataDir, 'spacecraft.json');
-  const launches = readJson(dataDir, 'launches.json');
+  const failedVehicles = new Set(
+    spacecraft.filter((s) => /launch unsuccessful/i.test(s.status || '')).map((s) => missionKey(s.launch_vehicle)),
+  );
+  const launches = readJson(dataDir, 'launches.json').map((l) => ({ ...l, outcome: deriveOutcome(l, failedVehicles) }));
   const vehicles = readJson(dataDir, 'vehicles.json');
   const meta = readJson(dataDir, 'meta.json');
 
@@ -174,7 +182,7 @@ function createIsroService({ dataDir = DEFAULT_DATA_DIR } = {}) {
         if (!hay.includes(qLow)) return false;
       }
       if (vLow && !String(item.vehicle || '').toLowerCase().includes(vLow)) return false;
-      if (oLow && deriveOutcome(item) !== oLow) return false;
+      if (oLow && item.outcome !== oLow) return false;
       if (year !== undefined && item.year !== year) return false;
       return true;
     });

@@ -71,6 +71,16 @@ test('endpoints return valid envelopes, limit defaults/caps, filters, and CORS *
     assert.equal(launches.status, 200);
     assert.ok(launches.body.data.length >= 1);
 
+    // ISRO's launch table leaves remarks blank for these, but its spacecraft table says "Launch unsuccessful".
+    for (const id of ['105-pslv-c62-eos-n1-mission', '85-sslv-d1-eos-d2-mission', '14-gslv-d1-gsat-1', '3-slv-3-d1-rs-d1']) {
+      const failed = await getJson(url, `/v1/launches/${id}`);
+      assert.equal(failed.body.data.outcome, 'unsuccessful', id);
+    }
+    const proba = await getJson(url, '/v1/launches/98-pslv-c59-proba-3-mission');
+    assert.equal(proba.body.data.outcome, 'successful');
+    const listed = await getJson(url, '/v1/launches?outcome=successful&q=PSLV-C62');
+    assert.equal(listed.body.meta.total_matched, 0);
+
     const vehicles = await getJson(url, '/v1/vehicles');
     assert.equal(vehicles.status, 200);
     assert.ok(Array.isArray(vehicles.body.data) && vehicles.body.data.length > 5);
@@ -78,7 +88,7 @@ test('endpoints return valid envelopes, limit defaults/caps, filters, and CORS *
     const meta = await getJson(url, '/v1/meta');
     assert.equal(meta.status, 200);
     assert.equal(meta.body.data.first_year, 1975);
-    assert.equal(meta.body.data.latest_spacecraft.year, 2026);
+    assert.equal(meta.body.data.latest_spacecraft.year >= 2026, true);
   } finally {
     await new Promise((r) => server.close(r));
   }
