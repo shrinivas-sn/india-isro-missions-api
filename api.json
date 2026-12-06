@@ -1,0 +1,22 @@
+{
+  "manifest_version": 1,
+  "slug": "india-isro-missions",
+  "name": "India ISRO Launch & Spacecraft API",
+  "one_liner": "Free, keyless REST API for ISRO launch missions, launch vehicles, and spacecraft catalog from isro.gov.in.",
+  "category": "Science & Math",
+  "repo": null,
+  "source": {
+    "name": "Indian Space Research Organisation (ISRO)",
+    "url": "https://www.isro.gov.in/LaunchMissions.html",
+    "license": "ISRO / DOS Website Policy (isro.gov.in/Website_Policy.html): free reproduction without specific permission with attribution"
+  },
+  "not_provided": [
+    "Real-time live telemetry",
+    "Confidential payload specifications",
+    "Non-ISRO commercial launches worldwide"
+  ],
+  "stack": null,
+  "deploy": { "portal_url": null, "api_base_url": null, "health_path": null, "warmup_path": null },
+  "routes": [],
+  "submission": { "terms": [], "targets": [] }
+}
