@@ -14,7 +14,7 @@
 
 ## D-DESIGN — Endpoints, Storage & Portal (2026-12-06 — Awaiting Owner Input 6)
 
-- **Approval state:** Pending owner design approval (`IDEA-LOG.md` remains `project-created` until Owner Input 6 approves).
+- **Approval state:** **Approved by owner (2026-12-06):** `"Approve all three designs (Phases 6, 8, and 9)"`. (`IDEA-LOG.md` moved to `design-approved`).
 
 ### Endpoints (`/v1`, CORS `*`, envelope `{ status, count, meta, data }`)
 
@@ -32,4 +32,4 @@
 - **Storage:** Committed JSON (`0.081 MB` across `107` launches + `137` spacecraft; D5).
 - **Attribution:** `"Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."`
 - **Portal pages (`CONVENTIONS.md`):** `/`, `/docs`, `/playground`, `/guides`, `/status`, `/about`.
-- **Owner sign-off:** _Pending owner approval (`Owner input 6`)._
+- **Owner sign-off:** Approved by owner on `2026-12-06` (`"Approve all three designs (Phases 6, 8, and 9)"`).
