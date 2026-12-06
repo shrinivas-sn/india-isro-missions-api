@@ -1,0 +1,239 @@
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ATTRIBUTION = 'Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in).';
+const SOURCE_NAME = 'Indian Space Research Organisation (ISRO)';
+const SOURCE_URL = 'https://www.isro.gov.in/LaunchMissions.html';
+const DEFAULT_DATA_DIR = path.resolve(__dirname, '..', '..', 'data');
+const MAX_QUERY_LEN = 120;
+
+class ApiError extends Error {
+  constructor(status, code, message, extra = {}) {
+    super(message);
+    this.status = status;
+    this.code = code;
+    this.extra = extra;
+  }
+}
+
+function readJson(dir, name) {
+  return JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
+}
+
+function cleanStringParam(raw, name) {
+  if (raw === undefined || raw === null) return undefined;
+  if (typeof raw !== 'string') {
+    throw new ApiError(400, 'INVALID_PARAM', `'${name}' must be a string.`);
+  }
+  const trimmed = raw.trim();
+  if (!trimmed) return undefined;
+  if (trimmed.length > MAX_QUERY_LEN) {
+    throw new ApiError(400, 'INVALID_PARAM', `'${name}' exceeds ${MAX_QUERY_LEN} characters.`);
+  }
+  return trimmed;
+}
+
+function parseNonNegInt(raw, name, defaultVal, maxVal = Infinity) {
+  if (raw === undefined || raw === '') return defaultVal;
+  if (typeof raw !== 'string' || !/^\d+$/.test(raw.trim())) {
+    throw new ApiError(400, 'INVALID_PARAM', `'${name}' must be a non-negative integer.`);
+  }
+  const n = Number(raw.trim());
+  if (!Number.isInteger(n) || n < 0 || n > maxVal) {
+    throw new ApiError(400, 'INVALID_PARAM', `'${name}' must be between 0 and ${maxVal}.`);
+  }
+  return n;
+}
+
+function parseLimit(raw, defaultVal = 20, maxVal = 100) {
+  if (raw === undefined || raw === '') return defaultVal;
+  if (typeof raw !== 'string' || !/^\d+$/.test(raw.trim())) {
+    throw new ApiError(400, 'INVALID_PARAM', `'limit' must be an integer between 1 and ${maxVal}.`);
+  }
+  const n = Number(raw.trim());
+  if (!Number.isInteger(n) || n < 1 || n > maxVal) {
+    throw new ApiError(400, 'INVALID_PARAM', `'limit' must be between 1 and ${maxVal}.`);
+  }
+  return n;
+}
+
+function parseYear(raw) {
+  if (raw === undefined || raw === '') return undefined;
+  if (typeof raw !== 'string' || !/^\d{4}$/.test(raw.trim())) {
+    throw new ApiError(400, 'INVALID_PARAM', `'year' must be a four-digit year (e.g. 2025).`);
+  }
+  const y = Number(raw.trim());
+  if (y < 1960 || y > 2100) {
+    throw new ApiError(400, 'INVALID_PARAM', `'year' must be between 1960 and 2100.`);
+  }
+  return y;
+}
+
+function rejectBracketedKeys(query) {
+  for (const key of Object.keys(query || {})) {
+    if (key.includes('[') || key.includes(']')) {
+      throw new ApiError(400, 'INVALID_PARAM', 'Nested or array query parameters are not supported.');
+    }
+  }
+}
+
+function deriveOutcome(launch) {
+  const r = String(launch.remarks || '').toLowerCase();
+  if (!r) return 'successful';
+  if (r.includes('unsuccessful') || r.includes('not accomplished') || r.includes('fail')) return 'unsuccessful';
+  return 'other';
+}
+
+function createIsroService({ dataDir = DEFAULT_DATA_DIR } = {}) {
+  const spacecraft = readJson(dataDir, 'spacecraft.json');
+  const launches = readJson(dataDir, 'launches.json');
+  const vehicles = readJson(dataDir, 'vehicles.json');
+  const meta = readJson(dataDir, 'meta.json');
+
+  const spacecraftById = new Map(spacecraft.map((s) => [s.id.toLowerCase(), s]));
+  const launchesById = new Map(launches.map((l) => [l.id.toLowerCase(), l]));
+  const categories = [...new Set(spacecraft.map((s) => s.category).filter(Boolean))].sort();
+  const statuses = [...new Set(spacecraft.map((s) => s.status).filter(Boolean))].sort();
+
+  function getSpacecraft(query = {}) {
+    rejectBracketedKeys(query);
+    const q = cleanStringParam(query.q, 'q');
+    const vehicle = cleanStringParam(query.vehicle, 'vehicle');
+    const category = cleanStringParam(query.category || query.orbit, 'category');
+    const status = cleanStringParam(query.status, 'status');
+    const year = parseYear(query.year);
+    const limit = parseLimit(query.limit, 20, 100);
+    const offset = parseNonNegInt(query.offset, 'offset', 0, 10000);
+
+    const qLow = q ? q.toLowerCase() : null;
+    const vLow = vehicle ? vehicle.toLowerCase() : null;
+    const cLow = category ? category.toLowerCase() : null;
+    const sLow = status ? status.toLowerCase() : null;
+
+    const filtered = spacecraft.filter((item) => {
+      if (qLow) {
+        const hay = `${item.name} ${item.category || ''} ${item.launch_vehicle || ''} ${item.status || ''}`.toLowerCase();
+        if (!hay.includes(qLow)) return false;
+      }
+      if (vLow && !String(item.launch_vehicle || '').toLowerCase().includes(vLow)) return false;
+      if (cLow && !String(item.category || '').toLowerCase().includes(cLow)) return false;
+      if (sLow && !String(item.status || '').toLowerCase().includes(sLow)) return false;
+      if (year !== undefined && item.year !== year) return false;
+      return true;
+    });
+
+    const items = filtered.slice(offset, offset + limit);
+    return {
+      items,
+      totalMatched: filtered.length,
+      filters: {
+        q: q ?? null,
+        vehicle: vehicle ?? null,
+        category: category ?? null,
+        status: status ?? null,
+        year: year ?? null,
+        limit,
+        offset,
+      },
+    };
+  }
+
+  function getSpacecraftById(id) {
+    const key = String(id || '').trim().toLowerCase();
+    const hit = spacecraftById.get(key);
+    if (!hit) {
+      throw new ApiError(404, 'NOT_FOUND', `Spacecraft '${String(id).slice(0, 64)}' not found.`);
+    }
+    return hit;
+  }
+
+  function getLaunches(query = {}) {
+    rejectBracketedKeys(query);
+    const q = cleanStringParam(query.q, 'q');
+    const vehicle = cleanStringParam(query.vehicle, 'vehicle');
+    const outcome = cleanStringParam(query.outcome, 'outcome');
+    const year = parseYear(query.year);
+    const limit = parseLimit(query.limit, 20, 100);
+    const offset = parseNonNegInt(query.offset, 'offset', 0, 10000);
+
+    if (outcome && !['successful', 'unsuccessful', 'other'].includes(outcome.toLowerCase())) {
+      throw new ApiError(404, 'UNKNOWN_OUTCOME', `Unknown outcome '${outcome}'. Valid values: successful, unsuccessful, other.`, {
+        valid_values: ['successful', 'unsuccessful', 'other'],
+      });
+    }
+
+    const qLow = q ? q.toLowerCase() : null;
+    const vLow = vehicle ? vehicle.toLowerCase() : null;
+    const oLow = outcome ? outcome.toLowerCase() : null;
+
+    const filtered = launches.filter((item) => {
+      if (qLow) {
+        const hay = `${item.title} ${item.payload || ''} ${item.vehicle || ''} ${item.remarks || ''}`.toLowerCase();
+        if (!hay.includes(qLow)) return false;
+      }
+      if (vLow && !String(item.vehicle || '').toLowerCase().includes(vLow)) return false;
+      if (oLow && deriveOutcome(item) !== oLow) return false;
+      if (year !== undefined && item.year !== year) return false;
+      return true;
+    });
+
+    const items = filtered.slice(offset, offset + limit);
+    return {
+      items,
+      totalMatched: filtered.length,
+      filters: {
+        q: q ?? null,
+        vehicle: vehicle ?? null,
+        outcome: outcome ?? null,
+        year: year ?? null,
+        limit,
+        offset,
+      },
+    };
+  }
+
+  function getLaunchById(id) {
+    const key = String(id || '').trim().toLowerCase();
+    const hit = launchesById.get(key);
+    if (!hit) {
+      throw new ApiError(404, 'NOT_FOUND', `Launch mission '${String(id).slice(0, 64)}' not found.`);
+    }
+    return hit;
+  }
+
+  function getVehicles() {
+    return vehicles;
+  }
+
+  function getMeta() {
+    return {
+      ...meta,
+      categories,
+      statuses,
+      latest_launch: launches[0] || null,
+      latest_spacecraft: spacecraft[spacecraft.length - 1] || null,
+    };
+  }
+
+  return {
+    getSpacecraft,
+    getSpacecraftById,
+    getLaunches,
+    getLaunchById,
+    getVehicles,
+    getMeta,
+    attribution: ATTRIBUTION,
+    sourceName: SOURCE_NAME,
+    sourceUrl: SOURCE_URL,
+  };
+}
+
+module.exports = {
+  ApiError,
+  ATTRIBUTION,
+  SOURCE_NAME,
+  SOURCE_URL,
+  createIsroService,
+};

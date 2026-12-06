@@ -1,0 +1,329 @@
+{
+  "meta": {
+    "source": "Indian Space Research Organisation (ISRO)",
+    "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in).",
+    "source_urls": [
+      "https://www.isro.gov.in/LaunchMissions.html",
+      "https://www.isro.gov.in/SpacecraftMissions.html"
+    ],
+    "fetched_at": "2026-12-06T04:27:35.086Z",
+    "counts": {
+      "launches": 107,
+      "spacecraft": 137,
+      "vehicles": 132
+    },
+    "first_year": 1975,
+    "last_year": 2026
+  },
+  "categories": [
+    "Communication Satellites",
+    "Earth Observation",
+    "Navigation Satellites",
+    "Space Science Missions",
+    "Technology Demonstration Missions"
+  ],
+  "spacecraft": [
+    {
+      "id": "106-nvs-03",
+      "serial_no": 106,
+      "name": "NVS-03",
+      "category": "Navigation Satellites",
+      "launch_date": "30-10-2026",
+      "year": 2026,
+      "launch_vehicle": "GSLV-F18",
+      "status": null,
+      "source_url": "https://www.isro.gov.in/Mission_GSLVF18.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "50-anvesha-eos-n1",
+      "serial_no": 50,
+      "name": "ANVESHA (EOS-N1)",
+      "category": "Earth Observation",
+      "launch_date": "12-01-2026",
+      "year": 2026,
+      "launch_vehicle": "PSLV-C62",
+      "status": "Launch unsuccessful",
+      "source_url": "https://www.isro.gov.in/SpacecraftMissions.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "51-eos-05",
+      "serial_no": 51,
+      "name": "EOS-05",
+      "category": "Earth Observation",
+      "launch_date": "04-09-2026",
+      "year": 2026,
+      "launch_vehicle": "GSLV-F17",
+      "status": null,
+      "source_url": "https://www.isro.gov.in/SpacecraftMissions.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "49-nisar",
+      "serial_no": 49,
+      "name": "NISAR",
+      "category": "Earth Observation",
+      "launch_date": "30-07-2025",
+      "year": 2025,
+      "launch_vehicle": "GSLV-F16",
+      "status": "Operational",
+      "source_url": "https://www.isro.gov.in/SpacecraftMissions.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "105-nvs-02",
+      "serial_no": 105,
+      "name": "NVS-02",
+      "category": "Navigation Satellites",
+      "launch_date": "29-01-2025",
+      "year": 2025,
+      "launch_vehicle": "GSLV-F15",
+      "status": "Not operational",
+      "source_url": "https://www.isro.gov.in/GSLV-F15_NVS-02_Mission.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "48-risat-1b-eos-09",
+      "serial_no": 48,
+      "name": "RISAT-1B (EOS-09)",
+      "category": "Earth Observation",
+      "launch_date": "18-05-2025",
+      "year": 2025,
+      "launch_vehicle": "PSLV-C61",
+      "status": "Launch unsuccessful",
+      "source_url": "https://www.isro.gov.in/SpacecraftMissions.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "94-cms-03-gsat-7r",
+      "serial_no": 94,
+      "name": "CMS-03 (GSAT-7R)",
+      "category": "Communication Satellites",
+      "launch_date": "02-11-2025",
+      "year": 2025,
+      "launch_vehicle": "LVM3-M5",
+      "status": "Operational",
+      "source_url": "https://www.isro.gov.in/SpacecraftMissions.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "136-spadex-a",
+      "serial_no": 136,
+      "name": "SPADEX-A",
+      "category": "Technology Demonstration Missions",
+      "launch_date": "30-12-2024",
+      "year": 2024,
+      "launch_vehicle": "PSLV C60",
+      "status": "Operational",
+      "source_url": "https://www.isro.gov.in/mission_SpaDeX.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "137-spadex-b",
+      "serial_no": 137,
+      "name": "SPADEX-B",
+      "category": "Technology Demonstration Missions",
+      "launch_date": "30-12-2024",
+      "year": 2024,
+      "launch_vehicle": "PSLV C60",
+      "status": "Operational",
+      "source_url": "https://www.isro.gov.in/mission_SpaDeX.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "93-gsat-n2",
+      "serial_no": 93,
+      "name": "GSAT-N2",
+      "category": "Communication Satellites",
+      "launch_date": "19-11-2024",
+      "year": 2024,
+      "launch_vehicle": "Falcon-9",
+      "status": "Operational",
+      "source_url": "https://www.isro.gov.in/GSAT-N2_mission.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "47-insat-3ds",
+      "serial_no": 47,
+      "name": "INSAT-3DS",
+      "category": "Earth Observation",
+      "launch_date": "17-02-2024",
+      "year": 2024,
+      "launch_vehicle": "GSLV-F14",
+      "status": "Operational",
+      "source_url": "https://www.isro.gov.in/GSLV-F14_INSAT-3DS_mission.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "135-eos-08-microsat-2c",
+      "serial_no": 135,
+      "name": "EOS-08 ( Microsat-2C)",
+      "category": "Technology Demonstration Missions",
+      "launch_date": "16-08-2024",
+      "year": 2024,
+      "launch_vehicle": "SSLV-D3",
+      "status": "Operational",
+      "source_url": "https://www.isro.gov.in/Mission_SSLV_D3.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "113-xposat",
+      "serial_no": 113,
+      "name": "XPoSat",
+      "category": "Space Science Missions",
+      "launch_date": "01-01-2024",
+      "year": 2024,
+      "launch_vehicle": "PSLV-C58",
+      "status": "Operational",
+      "source_url": "https://www.isro.gov.in/XPoSat.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "104-nvs-01",
+      "serial_no": 104,
+      "name": "NVS-01",
+      "category": "Navigation Satellites",
+      "launch_date": "29-05-2023",
+      "year": 2023,
+      "launch_vehicle": "GSLV-F12",
+      "status": "Operational for PNT service",
+      "source_url": "https://www.isro.gov.in/GSLV_F12_Landingpage.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "111-chandrayaan-3",
+      "serial_no": 111,
+      "name": "Chandrayaan-3",
+      "category": "Space Science Missions",
+      "launch_date": "14-07-2023",
+      "year": 2023,
+      "launch_vehicle": "LVM3 M4",
+      "status": "Not Operational",
+      "source_url": "https://www.isro.gov.in/Chandrayaan3_Details.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "134-eos-07-microsat-2b",
+      "serial_no": 134,
+      "name": "EOS-07 (Microsat-2B)",
+      "category": "Technology Demonstration Missions",
+      "launch_date": "10-02-2023",
+      "year": 2023,
+      "launch_vehicle": "SSLV-D2",
+      "status": "Operational",
+      "source_url": "https://www.isro.gov.in/EOS_07.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "112-aditya-l1",
+      "serial_no": 112,
+      "name": "Aditya-L1",
+      "category": "Space Science Missions",
+      "launch_date": "02-09-2023",
+      "year": 2023,
+      "launch_vehicle": "PSLV-C57",
+      "status": "Operational",
+      "source_url": "https://www.isro.gov.in/Aditya_L1-MissionDetails.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "45-eos-06-os-3",
+      "serial_no": 45,
+      "name": "EOS-06 (OS-3)",
+      "category": "Earth Observation",
+      "launch_date": "26-11-2022",
+      "year": 2022,
+      "launch_vehicle": "PSLV-C54",
+      "status": "Operational",
+      "source_url": "https://www.isro.gov.in/EOS_06.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "46-india-bhutan-sat",
+      "serial_no": 46,
+      "name": "INDIA-BHUTAN SAT",
+      "category": "Earth Observation",
+      "launch_date": "26-11-2022",
+      "year": 2022,
+      "launch_vehicle": "PSLV-C54",
+      "status": "Operational",
+      "source_url": "https://www.isro.gov.in/EOS_06.html#eos",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    },
+    {
+      "id": "92-gsat-24",
+      "serial_no": 92,
+      "name": "GSAT-24",
+      "category": "Communication Satellites",
+      "launch_date": "24-06-2022",
+      "year": 2022,
+      "launch_vehicle": "Ariane-V(VS257)",
+      "status": "Operational",
+      "source_url": "https://www.isro.gov.in/GSAT_24.html",
+      "attribution": "Data: Indian Space Research Organisation (ISRO), DOS, Government of India (isro.gov.in)."
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle": "PSLV-XL",
+      "launches": 25,
+      "spacecraft": 0
+    },
+    {
+      "vehicle": "PSLV-CA",
+      "launches": 14,
+      "spacecraft": 0
+    },
+    {
+      "vehicle": "Unknown",
+      "launches": 12,
+      "spacecraft": 0
+    },
+    {
+      "vehicle": "PSLV-G",
+      "launches": 11,
+      "spacecraft": 0
+    },
+    {
+      "vehicle": "GSLV",
+      "launches": 10,
+      "spacecraft": 0
+    },
+    {
+      "vehicle": "GSLV-MK-II",
+      "launches": 10,
+      "spacecraft": 0
+    },
+    {
+      "vehicle": "PSLV",
+      "launches": 7,
+      "spacecraft": 0
+    },
+    {
+      "vehicle": "LVM3",
+      "launches": 5,
+      "spacecraft": 0
+    },
+    {
+      "vehicle": "PSLV-DL",
+      "launches": 4,
+      "spacecraft": 0
+    },
+    {
+      "vehicle": "GSLV-MK-III",
+      "launches": 4,
+      "spacecraft": 0
+    },
+    {
+      "vehicle": "PSLV-C40",
+      "launches": 0,
+      "spacecraft": 4
+    },
+    {
+      "vehicle": "SSLV",
+      "launches": 3,
+      "spacecraft": 0
+    }
+  ]
+}

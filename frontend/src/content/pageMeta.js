@@ -1,0 +1,60 @@
+import { GUIDES } from './guidesData.js';
+
+export const PAGE_META = {
+  home: {
+    title: 'India ISRO Missions API | Launch & Spacecraft Catalog',
+    description:
+      'Keyless REST API indexing 137 ISRO spacecraft, 107 orbital launches, and launch vehicle summaries from 1975 to 2026.',
+  },
+  docs: {
+    title: 'API Docs | India ISRO Missions API',
+    description:
+      'Endpoint reference, query parameters, OpenAPI spec, and curl examples for querying ISRO spacecraft and launch records.',
+  },
+  playground: {
+    title: 'API Playground | India ISRO Missions API',
+    description:
+      'Interactive browser explorer for filtering ISRO spacecraft, launches, and vehicle tallies directly against live endpoints.',
+  },
+  guides: {
+    title: 'Guides | India ISRO Missions API',
+    description:
+      'Step-by-step developer guides for querying ISRO satellite missions, PSLV/LVM3 launch logs, and vehicle aggregations.',
+  },
+  status: {
+    title: 'Dataset Status | India ISRO Missions API',
+    description:
+      'Inspect dataset coverage from 1975 to 2026, record counts across missions, and live /health telemetry checks.',
+  },
+  about: {
+    title: 'About | India ISRO Missions API',
+    description:
+      'Why this keyless ISRO mission catalog exists, which official ISRO sources it normalizes, and how records are verified.',
+  },
+  notFound: {
+    title: 'Page Not Found | India ISRO Missions API',
+    description:
+      'The requested route was not found on the India ISRO Missions API portal. Return to the spacecraft catalog or docs.',
+  },
+};
+
+export function metaForPath(pathname) {
+  if (pathname === '/') return PAGE_META.home;
+  if (pathname === '/docs') return PAGE_META.docs;
+  if (pathname === '/playground') return PAGE_META.playground;
+  if (pathname === '/guides') return PAGE_META.guides;
+  if (pathname === '/status') return PAGE_META.status;
+  if (pathname === '/about') return PAGE_META.about;
+  if (pathname.startsWith('/guides/')) {
+    const slug = pathname.slice('/guides/'.length);
+    const guide = GUIDES.find((g) => g.id === slug);
+    if (guide) {
+      return {
+        title: `${guide.shortTitle} | ISRO API`,
+        description: guide.summary,
+        guide,
+      };
+    }
+  }
+  return PAGE_META.notFound;
+}
