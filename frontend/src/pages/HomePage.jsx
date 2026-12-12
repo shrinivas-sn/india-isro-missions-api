@@ -50,7 +50,7 @@ export default function HomePage() {
   return (
     <div className="page-stack">
       <section className="card">
-        <h1>India ISRO Missions API</h1>
+        <h1>ISRO API: launches, satellites and launch vehicles</h1>
         <p className="hero-lead">
           Keyless JSON REST API indexing ISRO spacecraft, orbital launches, and launch vehicles from {snapshot.meta.first_year} through {snapshot.meta.last_year} — including 2025–2026 missions such as NISAR and ANVESHA (EOS-N1).
         </p>

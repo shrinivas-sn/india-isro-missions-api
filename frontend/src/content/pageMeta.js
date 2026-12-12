@@ -3,9 +3,9 @@ import { GUIDES } from './guidesData.js';
 
 export const PAGE_META = {
   home: {
-    title: 'India ISRO Missions API | Launch & Spacecraft Catalog',
+    title: 'ISRO API — Free Launches and Satellites Data, No Key',
     description:
-      `Keyless REST API indexing ${COUNTS.spacecraft} ISRO spacecraft, ${COUNTS.launches} orbital launches, and launch vehicle summaries from ${COUNTS.first_year} to ${COUNTS.last_year}.`,
+      `Free, keyless ISRO API: every ISRO spacecraft, orbital launch and launch vehicle from ${COUNTS.first_year} to ${COUNTS.last_year} as JSON. Filter satellites by vehicle and year.`,
   },
   docs: {
     title: 'API Docs | India ISRO Missions API',
