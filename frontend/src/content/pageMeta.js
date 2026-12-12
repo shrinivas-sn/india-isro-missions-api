@@ -12,6 +12,11 @@ export const PAGE_META = {
     description:
       'Endpoint reference, query parameters, OpenAPI spec, and curl examples for querying ISRO spacecraft and launch records.',
   },
+  isroLaunchList: {
+    title: 'ISRO Launch List — All Launches and Satellites',
+    description:
+      `Every ISRO orbital launch and spacecraft since ${COUNTS.first_year}: vehicle, date and outcome, filterable by vehicle and year. From ISRO's own pages.`,
+  },
   playground: {
     title: 'API Playground | India ISRO Missions API',
     description:
@@ -42,6 +47,7 @@ export const PAGE_META = {
 export function metaForPath(pathname) {
   if (pathname === '/') return PAGE_META.home;
   if (pathname === '/docs') return PAGE_META.docs;
+  if (pathname === '/isro-launch-list') return PAGE_META.isroLaunchList;
   if (pathname === '/playground') return PAGE_META.playground;
   if (pathname === '/guides') return PAGE_META.guides;
   if (pathname === '/status') return PAGE_META.status;

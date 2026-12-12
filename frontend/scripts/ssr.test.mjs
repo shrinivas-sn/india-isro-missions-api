@@ -15,6 +15,7 @@ test('SSR renders every public route and 404 without errors', async () => {
 
   for (const route of [
     '/',
+    '/isro-launch-list',
     '/docs',
     '/playground',
     '/guides',
@@ -25,6 +26,9 @@ test('SSR renders every public route and 404 without errors', async () => {
     const html = render(route, 'https://india-isro-missions-api.vercel.app');
     assert.ok(html.includes('<h1>'), `${route} missing <h1>`);
     assert.ok(html.includes('India ISRO Missions API'), `${route} missing brand header`);
+    if (route === '/isro-launch-list') {
+      assert.ok(html.includes('ISRO launch list and satellites list'), '/isro-launch-list missing H1');
+    }
   }
 
   const notFound = render('/nonexistent-route', 'https://india-isro-missions-api.vercel.app');

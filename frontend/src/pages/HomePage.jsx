@@ -77,7 +77,10 @@ export default function HomePage() {
         </div>
 
         <div className="hero-actions">
-          <Link to="/playground" className="btn-primary">
+          <Link to="/isro-launch-list" className="btn-primary">
+            ISRO launch list and satellites list
+          </Link>
+          <Link to="/playground" className="btn-secondary">
             Open Playground
           </Link>
           <Link to="/docs" className="btn-secondary">
