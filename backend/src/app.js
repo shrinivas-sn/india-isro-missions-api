@@ -51,7 +51,7 @@ function createApp(options = {}) {
           standardHeaders: false,
           legacyHeaders: false,
           handler: (req, res) =>
-            res.status(429).json({
+            res.set('Retry-After', String(Math.ceil((req.rateLimit.resetTime - Date.now()) / 1000))).status(429).json({
               success: false,
               error: {
                 code: 'RATE_LIMITED',
@@ -114,7 +114,7 @@ function createApp(options = {}) {
 
   v1.get('/spacecraft', (req, res) => {
     const result = service.getSpacecraft(req.query);
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800');
     sendOk(res, result.items, {
       count: result.items.length,
       total_matched: result.totalMatched,
@@ -124,13 +124,13 @@ function createApp(options = {}) {
 
   v1.get('/spacecraft/:id', (req, res) => {
     const item = service.getSpacecraftById(req.params.id);
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800');
     sendOk(res, item, { count: 1 });
   });
 
   v1.get('/launches', (req, res) => {
     const result = service.getLaunches(req.query);
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800');
     sendOk(res, result.items, {
       count: result.items.length,
       total_matched: result.totalMatched,
@@ -140,18 +140,18 @@ function createApp(options = {}) {
 
   v1.get('/launches/:id', (req, res) => {
     const item = service.getLaunchById(req.params.id);
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800');
     sendOk(res, item, { count: 1 });
   });
 
   v1.get('/vehicles', (req, res) => {
     const vehicles = service.getVehicles();
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800');
     sendOk(res, vehicles, { count: vehicles.length });
   });
 
   v1.get('/meta', (req, res) => {
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800');
     sendOk(res, service.getMeta(), { count: 1 });
   });
 
